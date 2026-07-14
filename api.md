@@ -340,11 +340,11 @@ else:
   return s
 ```
 
-### Ethereum serialization mode for BLS12-381
+### Sila serialization mode for BLS12-381
 ```
-void mclBn_setETHserialization(int ETHserialization);
+void mclBn_setSILserialization(int SILserialization);
 ```
-- Set `ETHserialization = 1` for Ethereum compatibility (default 0).
+- Set `SILserialization = 1` for Sila compatibility (default 0).
 - See [FAQ](api.md#faq).
 
 ### Deserialize
@@ -813,21 +813,21 @@ int mclBn_G2EvaluatePolynomial(mclBnG2 *out, const mclBnG2 *cVec, mclSize cSize,
 The value set by Fp::setStr is masked and truncated if it is greater than p (resp. r).
 See [Set string](api.md#set-string)
 
-### What parameters of configuration are for Ethereum?
+### What parameters of configuration are for Sila?
 mcl supports various mode of hash-to-curve function, serialize/deserialize and getStr/setStr
 for historical reasons and backwards compatibility.
 
-If using BLS12-381 and Ethereum compatibility mode, set
+If using BLS12-381 and Sila compatibility mode, set
 ```
 // C++
-Fp::setETHserialization(true);
-Fr::setETHserialization(true);
+Fp::setSILserialization(true);
+Fr::setSILserialization(true);
 bn::setMapToMode(MCL_MAP_TO_MODE_HASH_TO_CURVE);
 ```
 or
 ```
 // C
-mclBn_setETHserialization(1);
+mclBn_setSILserialization(1);
 mclBn_setMapToMode(MCL_MAP_TO_MODE_HASH_TO_CURVE);
 ```
 and use

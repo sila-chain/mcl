@@ -511,7 +511,7 @@ struct MapTo {
 			if (curveType_ != MCL_BLS12_381) return false;
 			mapToMode_ = mode;
 			return true;
-		case MCL_MAP_TO_MODE_ETH2_LEGACY:
+		case MCL_MAP_TO_MODE_SIL2_LEGACY:
 			if (curveType_ != MCL_BLS12_381) return false;
 			mapToMode_ = mode;
 			return true;
@@ -540,7 +540,7 @@ struct MapTo {
 	template<class G, class F>
 	bool mapToEc(G& P, const F& t) const
 	{
-		if (mapToMode_ == MCL_MAP_TO_MODE_TRY_AND_INC || mapToMode_ == MCL_MAP_TO_MODE_ETH2_LEGACY) {
+		if (mapToMode_ == MCL_MAP_TO_MODE_TRY_AND_INC || mapToMode_ == MCL_MAP_TO_MODE_SIL2_LEGACY) {
 			ec::tryAndIncMapTo<G>(P, t);
 		} else {
 			if (!calcBN<G, F>(P, t)) return false;
@@ -588,7 +588,7 @@ struct MapTo {
 			return true;
 		}
 		if (!mapToEc(P, t)) return false;
-		if (mapToMode_ == MCL_MAP_TO_MODE_ETH2_LEGACY) {
+		if (mapToMode_ == MCL_MAP_TO_MODE_SIL2_LEGACY) {
 			Fp2 negY;
 			Fp2::neg(negY, P.y);
 			int cmp = Fp::compare(P.y.b, negY.b);
@@ -597,7 +597,7 @@ struct MapTo {
 			}
 		}
 		mulByCofactor(P);
-		if (mapToMode_ == MCL_MAP_TO_MODE_ETH2_LEGACY) {
+		if (mapToMode_ == MCL_MAP_TO_MODE_SIL2_LEGACY) {
 			P *= g2cofactorAdj_;
 		}
 		return true;

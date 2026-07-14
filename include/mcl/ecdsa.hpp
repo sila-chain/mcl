@@ -126,8 +126,8 @@ inline void init(bool *pb)
 	p.Pbase.init(pb, p.P, p.bitSize, local::winSize);
 	// isValid() checks the order
 	Ec::setOrder(Zn::getOp().mp);
-	Fp::setETHserialization(true);
-	Zn::setETHserialization(true);
+	Fp::setSILserialization(true);
+	Zn::setSILserialization(true);
 	p.serializeMode = SerializeBitcoin;
 //	Ec::setIoMode(mcl::IoEcAffineSerialize);
 }

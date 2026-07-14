@@ -28,8 +28,8 @@ which supports the optimal Ate pairing over BN curves and BLS12-381 curves.
 - improve performance
 - support M1 mac
 - dst for mapToG1 has changed to `BLS_SIG_BLS12381G1_XMD:SHA-256_SSWU_RO_POP_`.
-- `mclBn_eth*` functions are removed.
-- `mcl::bn::mapToG1(G1& out, const Fp& v)` supports `BLS12_MAP_FP_TO_G1` in [EIP 2537](https://eips.ethereum.org/EIPS/eip-2537).
+- `mclBn_sil*` functions are removed.
+- `mcl::bn::mapToG1(G1& out, const Fp& v)` supports `BLS12_MAP_FP_TO_G1` in [SIP 2537](https://sips.sila.org/SIPS/sip-2537).
 - `mcl::bn::hashAndMapToG1(G1& out, const void *msg, size_t msgSize)` supports ([hash-to-curve-09 BLS12381G1_XMD:SHA-256_SSWU_RO_](https://www.ietf.org/id/draft-irtf-cfrg-hash-to-curve-09.html#name-bls12381g1_xmdsha-256_sswu_))
 - `MCL_MAP_TO_MODE_HASH_TO_CURVE_07` is added for [hash-to-curve-draft-07](https://datatracker.ietf.org/doc/draft-irtf-cfrg-hash-to-curve/07/).
 
@@ -362,7 +362,7 @@ Y. Sakemi, Y. Nogami, K. Okeya, Y. Morikawa, CANS 2008.
 
 - mclBnGT_inv returns a - b w, a conjugate of x for x = a + b w in Fp12 = Fp6[w]
   - use mclBnGT_invGeneric if x is not in GT
-- mclBn_setETHserialization(true) (de)serialize acoording to [ETH2.0 serialization of BLS12-381](https://github.com/ethereum/eth2.0-specs/blob/dev/specs/bls_signature.md#point-representations) when BLS12-381 is used.
+- mclBn_setSILserialization(true) (de)serialize acoording to [SIL2.0 serialization of BLS12-381](https://github.com/sila-chain/sil2.0-specs/blob/dev/specs/bls_signature.md#point-representations) when BLS12-381 is used.
 - (Break backward compatibility) libmcl_dy.a is renamed to libmcl.a
   - The option SHARE_BASENAME_SUF is removed
 - 2nd argument of `mclBn_init` is changed from `maxUnitSize` to `compiledTimeVar`, which must be `MCLBN_COMPILED_TIME_VAR`.
@@ -403,11 +403,11 @@ void setHash(F& x, const void *msg, size_t msgSize)
 - 2021/Jan/28 v1.30 a little optimization of Fp operations
 - 2020/Nov/14 v1.28 support M1 mac
 - 2020/Jun/07 v1.22 remove old hash-to-curve functions
-- 2020/Jun/04 v1.21 mapToG1 and hashAndMapToG1 are compatible to irtf/eip-2537
+- 2020/Jun/04 v1.21 mapToG1 and hashAndMapToG1 are compatible to irtf/sip-2537
 - 2020/May/13 v1.09 support draft-irtf-cfrg-hash-to-curve-07
 - 2020/Mar/26 v1.07 change DST for hash-to-curve-06
 - 2020/Mar/15 v1.06 support hash-to-curve-06
-- 2020/Jan/31 v1.05 mclBn_ethMsgToFp2 has changed to append zero byte at the end of msg
+- 2020/Jan/31 v1.05 mclBn_silMsgToFp2 has changed to append zero byte at the end of msg
 - 2020/Jan/25 v1.04 add new hash functions
 - 2019/Dec/05 v1.03 disable to check the order in setStr
 - 2019/Sep/30 v1.00 add some functions to bn.h ; [api.md](api.md).
@@ -416,7 +416,7 @@ void setHash(F& x, const void *msg, size_t msgSize)
 - 2019/Aug/14 v0.97 add some C api functions
 - 2019/Jul/26 v0.96 improved scalar multiplication
 - 2019/Jun/03 v0.95 fix a parser of 0b10 with base = 16
-- 2019/Apr/29 v0.94 mclBn_setETHserialization supports [ETH2.0 serialization of BLS12-381](https://github.com/ethereum/eth2.0-specs/blob/dev/specs/bls_signature.md#point-representations)
+- 2019/Apr/29 v0.94 mclBn_setSILserialization supports [SIL2.0 serialization of BLS12-381](https://github.com/sila-chain/sil2.0-specs/blob/dev/specs/bls_signature.md#point-representations)
 - 2019/Apr/24 v0.93 support ios
 - 2019/Mar/22 v0.92 shortcut for Ec::mul(Px, P, x) if P = 0
 - 2019/Mar/21 python binding of she256 for Linux/Mac/Windows

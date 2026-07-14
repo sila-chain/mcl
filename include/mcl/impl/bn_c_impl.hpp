@@ -124,16 +124,16 @@ mclSize mclBn_getFieldOrder(char *buf, mclSize maxBufSize)
 	return Fp::getModulo(buf, maxBufSize);
 }
 
-void mclBn_setETHserialization(int enable)
+void mclBn_setSILserialization(int enable)
 {
 	if (mclBn_getCurveType() != MCL_BLS12_381) return;
-	Fp::setETHserialization(enable == 1);
-	Fr::setETHserialization(enable == 1);
+	Fp::setSILserialization(enable == 1);
+	Fr::setSILserialization(enable == 1);
 }
 
-int mclBn_getETHserialization()
+int mclBn_getSILserialization()
 {
-	return Fp::getETHserialization() ? 1 : 0;
+	return Fp::getSILserialization() ? 1 : 0;
 }
 
 int mclBn_setMapToMode(int mode)

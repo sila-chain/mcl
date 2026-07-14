@@ -20,9 +20,9 @@ namespace mcl {
                 TestCurve(BN_SNARK);
                 Console.WriteLine("BLS12_381");
                 TestCurve(BLS12_381);
-                Console.WriteLine("BLS12_381 eth");
-                ETHmode();
-                TestETH();
+                Console.WriteLine("BLS12_381 sil");
+                SILmode();
+                TestSIL();
                 if (err == 0) {
                     Console.WriteLine("all tests succeed");
                 } else {
@@ -259,7 +259,7 @@ namespace mcl {
             e3.Pow(e1, b);
             assert("e2.Equals(e3)", e2.Equals(e3));
         }
-        static void TestETH_mapToG1()
+        static void TestSIL_mapToG1()
         {
             var tbl = new[] {
                 new {
@@ -282,9 +282,9 @@ namespace mcl {
                 assert("P.y", P.y.Equals(y));
             }
         }
-        static void TestETH()
+        static void TestSIL()
         {
-            TestETH_mapToG1();
+            TestSIL_mapToG1();
         }
         static void TestSS_Fr()
         {

@@ -128,10 +128,10 @@ func VerifyOrderG2(doVerify bool) {
 	C.mclBn_verifyOrderG2(bool2Cint(doVerify))
 }
 
-// SetETHserialization --
-func SetETHserialization(enable bool) {
+// SetSILserialization --
+func SetSILserialization(enable bool) {
 	// #nosec
-	C.mclBn_setETHserialization(bool2Cint(enable))
+	C.mclBn_setSILserialization(bool2Cint(enable))
 }
 
 // SetMapToMode --

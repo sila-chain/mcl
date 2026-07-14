@@ -642,25 +642,25 @@ CYBOZU_TEST_AUTO(serializeToHexStr)
 	CYBOZU_TEST_EQUAL(n, expectSize);
 }
 
-CYBOZU_TEST_AUTO(ETHserialization)
+CYBOZU_TEST_AUTO(SILserialization)
 {
 	int curveType = mclBn_getCurveType();
 	if (curveType != MCL_BLS12_381) return;
-	int keepETH = mclBn_getETHserialization();
+	int keepSIL = mclBn_getSILserialization();
 	char buf[128] = {};
 	char str[128];
 	buf[0] = 0x12;
 	buf[1] = 0x34;
 	size_t n;
 	mclBnFr x;
-	mclBn_setETHserialization(false);
+	mclBn_setSILserialization(false);
 	n = mclBnFr_deserialize(&x, buf, 32);
 	CYBOZU_TEST_EQUAL(n, 32);
 	n = mclBnFr_getStr(str, sizeof(str), &x, 16);
 	CYBOZU_TEST_ASSERT(n > 0);
 	CYBOZU_TEST_EQUAL(strcmp(str, "3412"), 0);
 
-	mclBn_setETHserialization(true);
+	mclBn_setSILserialization(true);
 	n = mclBnFr_deserialize(&x, buf, 32);
 	CYBOZU_TEST_EQUAL(n, 32);
 	n = mclBnFr_getStr(str, sizeof(str), &x, 16);
@@ -668,21 +668,21 @@ CYBOZU_TEST_AUTO(ETHserialization)
 	CYBOZU_TEST_EQUAL(strcmp(str, "1234000000000000000000000000000000000000000000000000000000000000"), 0);
 
 	mclBnFp y;
-	mclBn_setETHserialization(false);
+	mclBn_setSILserialization(false);
 	n = mclBnFp_deserialize(&y, buf, 48);
 	CYBOZU_TEST_EQUAL(n, 48);
 	n = mclBnFp_getStr(str, sizeof(str), &y, 16);
 	CYBOZU_TEST_ASSERT(n > 0);
 	CYBOZU_TEST_EQUAL(strcmp(str, "3412"), 0);
 
-	mclBn_setETHserialization(true);
+	mclBn_setSILserialization(true);
 	n = mclBnFp_deserialize(&y, buf, 48);
 	CYBOZU_TEST_EQUAL(n, 48);
 	n = mclBnFp_getStr(str, sizeof(str), &y, 16);
 	CYBOZU_TEST_ASSERT(n > 0);
 	CYBOZU_TEST_EQUAL(strcmp(str, "123400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"), 0);
 
-	mclBn_setETHserialization(keepETH);
+	mclBn_setSILserialization(keepSIL);
 }
 
 struct Fp2Str {

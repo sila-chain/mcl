@@ -323,7 +323,7 @@ void deserializeAndSerialize(const T& x)
 
 void testSerialize(const G1& P, const G2& Q)
 {
-	Fp::setETHserialization(true); // big endian
+	Fp::setSILserialization(true); // big endian
 	const struct FpTbl {
 		const char *in;
 		const char out[97];
@@ -354,7 +354,7 @@ void testSerialize(const G1& P, const G2& Q)
 	G2 zero2;
 	zero2.clear();
 	deserializeAndSerialize(zero2);
-	Fp::setETHserialization(false);
+	Fp::setSILserialization(false);
 }
 
 #include "bench.hpp"

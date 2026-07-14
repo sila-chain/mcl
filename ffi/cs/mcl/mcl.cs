@@ -17,7 +17,7 @@ namespace mcl {
 
         public const string dllName = "mclbn384_256";
         [DllImport(dllName)] public static extern int mclBn_init(int curve, int compiledTimeVar);
-        [DllImport(dllName)] public static extern void mclBn_setETHserialization(int enable);
+        [DllImport(dllName)] public static extern void mclBn_setSILserialization(int enable);
         [DllImport(dllName)] public static extern int mclBn_setMapToMode(int mode);
         [DllImport(dllName)] public static extern void mclBnFr_clear(ref Fr x);
         [DllImport(dllName)] public static extern void mclBnFr_setInt(ref Fr y, int x);
@@ -137,9 +137,9 @@ namespace mcl {
                 throw new ArgumentException("mclBn_init");
             }
         }
-        public static void ETHmode()
+        public static void SILmode()
         {
-            mclBn_setETHserialization(1);
+            mclBn_setSILserialization(1);
             mclBn_setMapToMode(MCL_MAP_TO_MODE_HASH_TO_CURVE);
         }
         public static void Add(ref Fr z, in Fr x, in Fr y)

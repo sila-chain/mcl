@@ -572,7 +572,7 @@ void testHashToFp2v7(const T& mapto)
 	}
 }
 
-void testEth2phase0()
+void testSil2phase0()
 {
 	const struct {
 		const char *sec;
@@ -876,14 +876,14 @@ void testSetDst(const T& mapto)
 CYBOZU_TEST_AUTO(test)
 {
 	initPairing(mcl::BLS12_381);
-	Fp::setETHserialization(true);
+	Fp::setSILserialization(true);
 	bn::setMapToMode(MCL_MAP_TO_MODE_HASH_TO_CURVE_07);
 	const MapTo& mapto = BN::param.mapTo.mapTo_WB19_;
 	addTest();
 	iso3Test(mapto);
 	testHMAC();
 	testHashToFp2v7(mapto);
-	testEth2phase0();
+	testSil2phase0();
 	testSswuG1(mapto);
 	testMsgToG1(mapto);
 	testFpToG1(mapto);

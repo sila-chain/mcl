@@ -196,14 +196,14 @@ MCLBN_DLL_API mclSize mclBn_getCurveOrder(char *buf, mclSize maxBufSize);
 MCLBN_DLL_API mclSize mclBn_getFieldOrder(char *buf, mclSize maxBufSize);
 
 /*
-	set ETH serialization mode for BLS12-381
+	set SIL serialization mode for BLS12-381
 	@param enable [in] 1:enable,  0:disable
 	@note ignore the flag if curve is not BLS12-381
 */
-MCLBN_DLL_API void mclBn_setETHserialization(int enable);
+MCLBN_DLL_API void mclBn_setSILserialization(int enable);
 
-// return 1 if ETH serialization mode else 0
-MCLBN_DLL_API int mclBn_getETHserialization(void);
+// return 1 if SIL serialization mode else 0
+MCLBN_DLL_API int mclBn_getSILserialization(void);
 
 /*
 	set map-to-function to mode (only support MCL_MAP_TO_MODE_HASH_TO_CURVE_07)

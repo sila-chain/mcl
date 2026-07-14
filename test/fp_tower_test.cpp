@@ -149,7 +149,7 @@ void testFp2()
 
 	// serialize
 	for (int i = 0; i < 2; i++) {
-		Fp::setETHserialization(i == 0);
+		Fp::setSILserialization(i == 0);
 		Fp2 x, y;
 		x.setStr("0x1234567789345 0x23424324");
 		char buf[256];
